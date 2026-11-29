@@ -13,7 +13,7 @@ load_dotenv()
 
 # ==================== CONFIGURATION ====================
 
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 ENABLE_CACHE = os.getenv("ENABLE_CACHE", "false").lower() in ("1", "true", "yes")
 CACHE_SIMILARITY_THRESHOLD = float(os.getenv("CACHE_SIMILARITY_THRESHOLD", "0.85"))
 
@@ -574,7 +574,7 @@ if __name__ == "__main__":
     print(f"Message: {result3.get('block_message', 'N/A')}")
     
     # Continuer la même session avec un message valide
-    result3b = run_with_context("J'ai un problème avec mon serveur", thread_id="session4")
+    result3b = run_with_context("J'ai un problème avec mon serveur", thread_id="session3")
     print(f"Après blocage - Relevance: {result3b.get('relevance', 'N/A')}")
     print(f"Reformulation: {result3b.get('suggested_reformulation', 'N/A')}")
     print(f"Historique conservé: {len(result3b.get('interaction_history', []))} interactions")

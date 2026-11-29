@@ -4,7 +4,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![LangGraph](https://img.shields.io/badge/LangGraph-agents-1C3C3C?logo=langchain&logoColor=white)](https://github.com/langchain-ai/langgraph)
-[![Groq](https://img.shields.io/badge/LLM-Llama%203.3%2070B%20via%20Groq-F55036)](https://groq.com)
+[![Groq](https://img.shields.io/badge/LLM-gpt--oss--120b%20via%20Groq-F55036)](https://groq.com)
 [![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![Streamlit](https://img.shields.io/badge/Streamlit-dashboard-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io)
 [![ChromaDB](https://img.shields.io/badge/ChromaDB-cache%20s%C3%A9mantique-orange)](https://www.trychroma.com)
@@ -81,7 +81,8 @@ flowchart LR
 
 - **Orchestration** : un `StateGraph` LangGraph dont chaque nœud est un agent spécialisé. L'état est partagé
   entre les nœuds, et un `MemorySaver` conserve l'historique d'une conversation par `thread_id`.
-- **LLM** : Llama 3.3 70B via l'API Groq (offre gratuite suffisante pour tester).
+- **LLM** : `openai/gpt-oss-120b` via l'API Groq (offre gratuite suffisante pour tester). Le hackathon utilisait
+  Llama 3.3 70B, retiré depuis par Groq ; tout modèle de chat Groq fonctionne via `GROQ_MODEL`.
 - **Cache sémantique (optionnel)** : ChromaDB et embeddings locaux `all-MiniLM-L6-v2`. Une demande très proche
   d'une demande déjà traitée (similarité cosinus ≥ 0,85) renvoie l'analyse en cache : seul le contrôle de sécurité
   est rejoué, les agents d'analyse et de scoring ne sont pas rappelés.
@@ -121,7 +122,7 @@ cp .env.example .env             # puis renseigner GROQ_API_KEY dans .env
 | Variable | Défaut | Rôle |
 |---|---|---|
 | `GROQ_API_KEY` | (obligatoire) | Clé API Groq |
-| `GROQ_MODEL` | `llama-3.3-70b-versatile` | Modèle utilisé |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` | Modèle utilisé |
 | `COMPANY_DESCRIPTION` | `une entreprise de services numériques (ESN)` | Entreprise décrite dans les prompts |
 | `ENABLE_CACHE` | `false` | Active le cache sémantique ChromaDB |
 | `CACHE_SIMILARITY_THRESHOLD` | `0.85` | Seuil de similarité pour réutiliser une réponse |
