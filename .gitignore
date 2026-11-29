@@ -1,0 +1,21 @@
+# Environnements
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+secrets.env
+
+# Données locales
+chroma_db/
+*.sqlite3
+*.xlsx
+
+# Divers
+.DS_Store
+.idea/
+.vscode/
